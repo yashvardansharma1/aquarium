@@ -1,0 +1,19 @@
+<canvas id="tank" width="600" height="400" style="background:black"></canvas>
+<script>
+const pen = document.getElementById("tank").getContext("2d");
+pen.fillStyle = "orange";
+let x = 0;
+let speed = 2;
+setInterval(function () {
+  x = x + speed;
+if (x > 550) { speed = -2; }
+if (x < 0) { speed = 2; }
+  pen.clearRect(0, 0, 600, 400);
+  pen.fillRect(x, 200, 50, 30);
+pen.beginPath();
+pen.moveTo(x, 215);
+pen.lineTo(x - 25, 200);
+pen.lineTo(x - 25, 230);
+pen.fill();
+}, 20);
+</script>
